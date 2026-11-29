@@ -2,18 +2,18 @@
   "ok": true,
   "zone": "FR",
   "source": "ENTSO-E A75 / A16",
-  "updated": "2026-11-28T22:45:00Z",
-  "fetched_at": "2026-11-28T23:38:56Z",
-  "total_mw": 64832.08,
+  "updated": "2026-11-29T02:45:00Z",
+  "fetched_at": "2026-11-29T03:56:45Z",
+  "total_mw": 61412.31,
   "categories": {
-    "nuclear": 45476.13,
-    "wind": 8703.19,
+    "nuclear": 46818.94,
+    "wind": 6579.41,
     "solar": 0.0,
-    "hydro": 4950.92,
-    "gas": 4917.89,
-    "oil": 39.0,
-    "biomass": 274.13,
+    "hydro": 4706.38,
+    "gas": 2563.25,
+    "oil": 42.74,
+    "biomass": 273.16,
     "coal": 0.0,
-    "other": 470.82
+    "other": 428.43
   }
 }

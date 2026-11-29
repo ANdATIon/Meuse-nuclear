@@ -104,7 +104,7 @@
       "plants": [
         "chooz"
       ],
-      "documents": 756,
+      "documents": 757,
       "matched": 5
     },
     "BE": {
@@ -122,7 +122,7 @@
   "to": "2026-12-07",
   "fromTs": 1793318400000,
   "toTs": 1796601600000,
-  "fetchedAt": 1795958258099,
+  "fetchedAt": 1795987868320,
   "notices": [
     {
       "id": "OX-dEASu7LzYGVniCf9m3Q",
@@ -4038,7 +4038,7 @@
     }
   ],
   "counts": {
-    "documents": 890,
+    "documents": 891,
     "matched": 24,
     "active": 10,
     "activeForced": 2

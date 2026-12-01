@@ -104,8 +104,8 @@
       "plants": [
         "chooz"
       ],
-      "documents": 744,
-      "matched": 5
+      "documents": 745,
+      "matched": 4
     },
     "BE": {
       "key": "BE",
@@ -114,15 +114,15 @@
         "tihange",
         "doel"
       ],
-      "documents": 133,
-      "matched": 19
+      "documents": 126,
+      "matched": 10
     }
   },
-  "from": "2026-10-31",
-  "to": "2026-12-08",
-  "fromTs": 1793404800000,
-  "toTs": 1796688000000,
-  "fetchedAt": 1796045333551,
+  "from": "2026-11-01",
+  "to": "2026-12-09",
+  "fromTs": 1793491200000,
+  "toTs": 1796774400000,
+  "fetchedAt": 1796098461111,
   "notices": [
     {
       "id": "OX-dEASu7LzYGVniCf9m3Q",
@@ -3665,37 +3665,6 @@
       "docType": "A80"
     },
     {
-      "id": "WCwVBlmp50gDl11vDtkbgw",
-      "revision": 2,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Planned maintenance",
-      "comment": null,
-      "unitKey": "doel4",
-      "unitName": "DOEL 4",
-      "unitLabel": "Doel 4",
-      "plantKey": "doel",
-      "plantLabel": "Doel",
-      "zoneKey": "BE",
-      "eic": "22WDOELX40000793",
-      "installedMW": 1026.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1792854000000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1792854000000,
-      "end": 1793422800000,
-      "created": 1794303526000,
-      "docType": "A80"
-    },
-    {
       "id": "fA2UGG99ujigf0eZfBOA7w",
       "revision": 2,
       "status": "cancelled",
@@ -3724,37 +3693,6 @@
       "start": 1792854000000,
       "end": 1793559600000,
       "created": 1794303490000,
-      "docType": "A80"
-    },
-    {
-      "id": "nR1CVsDyc6koa3jQLP8lkw",
-      "revision": 2,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Planned maintenance",
-      "comment": null,
-      "unitKey": "doel4",
-      "unitName": "DOEL 4",
-      "unitLabel": "Doel 4",
-      "plantKey": "doel",
-      "plantLabel": "Doel",
-      "zoneKey": "BE",
-      "eic": "22WDOELX40000793",
-      "installedMW": 1026.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1792854000000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1792854000000,
-      "end": 1793426400000,
-      "created": 1794303443000,
       "docType": "A80"
     },
     {
@@ -3787,260 +3725,12 @@
       "end": 1793559600000,
       "created": 1794230985000,
       "docType": "A80"
-    },
-    {
-      "id": "9JuP22iEchf78Etr9orMMA",
-      "revision": 2,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Planned maintenance",
-      "comment": null,
-      "unitKey": "doel4",
-      "unitName": "DOEL 4",
-      "unitLabel": "Doel 4",
-      "plantKey": "doel",
-      "plantLabel": "Doel",
-      "zoneKey": "BE",
-      "eic": "22WDOELX40000793",
-      "installedMW": 1026.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1792807200000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1792807200000,
-      "end": 1793487600000,
-      "created": 1794303429000,
-      "docType": "A80"
-    },
-    {
-      "id": "mf9G2oawuR294oMTDPesJA",
-      "revision": 2,
-      "status": "active",
-      "statusCode": "A05",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Planned maintenance",
-      "comment": null,
-      "unitKey": "doel4",
-      "unitName": "DOEL 4",
-      "unitLabel": "Doel 4",
-      "plantKey": "doel",
-      "plantLabel": "Doel",
-      "zoneKey": "BE",
-      "eic": "22WDOELX40000793",
-      "installedMW": 1026.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1792807200000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1792807200000,
-      "end": 1793487600000,
-      "created": 1794231022000,
-      "docType": "A80"
-    },
-    {
-      "id": "fcjkYk76vaHRxE2ZtvW8gA",
-      "revision": 1,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Planned maintenance",
-      "comment": null,
-      "unitKey": "doel4",
-      "unitName": "DOEL 4",
-      "unitLabel": "Doel 4",
-      "plantKey": "doel",
-      "plantLabel": "Doel",
-      "zoneKey": "BE",
-      "eic": "22WDOELX40000793",
-      "installedMW": 1026.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1792807200000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1792807200000,
-      "end": 1793487600000,
-      "created": 1792228646000,
-      "docType": "A80"
-    },
-    {
-      "id": "N5Jj5ZcayWZ3kLX1XG4COg",
-      "revision": 48,
-      "status": "active",
-      "statusCode": "A05",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Causes externes liées à l'environnement\nLe placement et la durée de cet arrêt pour contraintes environnementales seront modifiés en fonction de l'évolution des prévisions météorologiques\n------------\nEnvironmental issues\nThe planning and the duration of the shutdown for environnemental issues could be reassessed according to the weather forecast",
-      "comment": null,
-      "unitKey": "chooz2",
-      "unitName": "CHOOZ 2",
-      "unitLabel": "Chooz B2",
-      "plantKey": "chooz",
-      "plantLabel": "Chooz",
-      "zoneKey": "FR",
-      "eic": "17W100P100P01962",
-      "installedMW": 1500.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1783719900000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1783719900000,
-      "end": 1793469540000,
-      "created": 1793469699000,
-      "docType": "A80"
-    },
-    {
-      "id": "xT7EIssmJzz__sCz9AbbjA",
-      "revision": 2,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Other",
-      "comment": null,
-      "unitKey": "doel4",
-      "unitName": "DOEL 4",
-      "unitLabel": "Doel 4",
-      "plantKey": "doel",
-      "plantLabel": "Doel",
-      "zoneKey": "BE",
-      "eic": "22WDOELX40000793",
-      "installedMW": 1026.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1774994400000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1774994400000,
-      "end": 1793487600000,
-      "created": 1774341409000,
-      "docType": "A80"
-    },
-    {
-      "id": "_BQsicWjrvHDbZOhFQVxFg",
-      "revision": 2,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Other",
-      "comment": null,
-      "unitKey": "tihange3",
-      "unitName": "TIHANGE 3",
-      "unitLabel": "Tihange 3",
-      "plantKey": "tihange",
-      "plantLabel": "Tihange",
-      "zoneKey": "BE",
-      "eic": "22WTIHANG000242R",
-      "installedMW": 1030.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1774994400000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1774994400000,
-      "end": 1793487600000,
-      "created": 1764671287000,
-      "docType": "A80"
-    },
-    {
-      "id": "muYrdkgKdxFYt20em38GEA",
-      "revision": 3,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Planned maintenance",
-      "comment": null,
-      "unitKey": "tihange3",
-      "unitName": "TIHANGE 3",
-      "unitLabel": "Tihange 3",
-      "plantKey": "tihange",
-      "plantLabel": "Tihange",
-      "zoneKey": "BE",
-      "eic": "22WTIHANG000242R",
-      "installedMW": 1030.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1774994400000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1774994400000,
-      "end": 1793487600000,
-      "created": 1760965443000,
-      "docType": "A80"
-    },
-    {
-      "id": "Vz7vdeAJXgZclhEViyzB7g",
-      "revision": 3,
-      "status": "cancelled",
-      "statusCode": "A09",
-      "kind": "planned",
-      "businessType": "A53",
-      "reasonCode": "A95",
-      "reason": "complementary information",
-      "reasonText": "Planned maintenance",
-      "comment": null,
-      "unitKey": "doel4",
-      "unitName": "DOEL 4",
-      "unitLabel": "Doel 4",
-      "plantKey": "doel",
-      "plantLabel": "Doel",
-      "zoneKey": "BE",
-      "eic": "22WDOELX40000793",
-      "installedMW": 1026.0,
-      "availableMW": 0.0,
-      "schedule": [
-        {
-          "t": 1774994400000,
-          "mw": 0.0
-        }
-      ],
-      "start": 1774994400000,
-      "end": 1793487600000,
-      "created": 1760965442000,
-      "docType": "A80"
     }
   ],
   "counts": {
-    "documents": 877,
-    "matched": 24,
-    "active": 10,
+    "documents": 871,
+    "matched": 14,
+    "active": 8,
     "activeForced": 2
   },
   "warnings": []

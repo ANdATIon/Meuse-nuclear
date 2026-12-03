@@ -104,7 +104,7 @@
       "plants": [
         "chooz"
       ],
-      "documents": 767,
+      "documents": 757,
       "matched": 4
     },
     "BE": {
@@ -114,15 +114,15 @@
         "tihange",
         "doel"
       ],
-      "documents": 141,
+      "documents": 137,
       "matched": 4
     }
   },
-  "from": "2026-11-02",
-  "to": "2026-12-10",
-  "fromTs": 1793577600000,
-  "toTs": 1796860800000,
-  "fetchedAt": 1796234053775,
+  "from": "2026-11-03",
+  "to": "2026-12-11",
+  "fromTs": 1793664000000,
+  "toTs": 1796947200000,
+  "fetchedAt": 1796326185723,
   "notices": [
     {
       "id": "OX-dEASu7LzYGVniCf9m3Q",
@@ -1830,7 +1830,7 @@
     }
   ],
   "counts": {
-    "documents": 908,
+    "documents": 894,
     "matched": 8,
     "active": 6,
     "activeForced": 2

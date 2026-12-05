@@ -114,7 +114,7 @@
         "tihange",
         "doel"
       ],
-      "documents": 117,
+      "documents": 118,
       "matched": 1
     }
   },
@@ -122,7 +122,7 @@
   "to": "2026-12-13",
   "fromTs": 1793836800000,
   "toTs": 1797120000000,
-  "fetchedAt": 1796467094594,
+  "fetchedAt": 1796497082673,
   "notices": [
     {
       "id": "OX-dEASu7LzYGVniCf9m3Q",
@@ -309,7 +309,7 @@
     }
   ],
   "counts": {
-    "documents": 840,
+    "documents": 841,
     "matched": 5,
     "active": 5,
     "activeForced": 2

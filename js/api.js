@@ -104,13 +104,12 @@ function entsoeWindow() {
 }
 
 function entsoeStaticFallback(path) {
-  if (path.startsWith('/api/entsoe/plants')) return './data/plants.json';
-  if (path.startsWith('/api/entsoe/generation')) return './data/generation.json';
-  if (path.startsWith('/api/entsoe/outages')) return './data/outages.json';
-  if (path.startsWith('/api/entsoe/be-nuclear')) return './data/be-nuclear.json';
-  if (path.startsWith('/api/entsoe/be-generation-mix')) return './data/be-generation-mix.json';
-  if (path.startsWith('/api/entsoe/fr-generation-mix')) return './data/fr-generation-mix.json';
-  if (path.startsWith('/api/entsoe/aggregated-generation')) return './data/aggregated-generation.json';
+  if (path.startsWith('/api/entsoe/plants')) return './data/static/plants.json';
+  if (path.startsWith('/api/entsoe/generation')) return './data/live/generation.json';
+  if (path.startsWith('/api/entsoe/outages')) return './data/live/outages.json';
+  if (path.startsWith('/api/entsoe/be-nuclear')) return './data/live/be-nuclear.json';
+  if (path.startsWith('/api/entsoe/be-generation-mix')) return './data/snapshots/be-generation-mix.json';
+  if (path.startsWith('/api/entsoe/fr-generation-mix')) return './data/snapshots/fr-generation-mix.json';
   return null;
 }
 

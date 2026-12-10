@@ -1,10 +1,11 @@
 /* ------------------------------------------------------------------
    sw.js
-   Service worker: network-first for data, cache-first for app shell.
+   Service worker: network-first for data and the same-origin app shell
+   (so design updates show up on the next load), cache-first for CDN assets.
    Paths are relative so the app also works from a GitHub Pages subpath.
    ------------------------------------------------------------------ */
 
-const CACHE_NAME = 'reaktor-v4';
+const CACHE_NAME = 'reaktor-v5';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -44,7 +45,7 @@ const DATA_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS).then(() =>
+      .then((cache) => cache.addAll(STATIC_ASSETS.map((u) => new Request(u, { cache: 'reload' }))).then(() =>
         Promise.allSettled(
           CDN_ASSETS.concat(DATA_ASSETS).map((url) => cache.add(url))
         )
@@ -93,7 +94,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets: cache-first, then network with runtime caching.
+  // Uygulama kabuğu (aynı kaynak): önce ağ, çevrimdışıysa önbellek.
+  // Böylece tasarım güncellemeleri eski önbellek yüzünden gecikmez.
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+            return response;
+          }
+          return caches.match(event.request).then((cached) => cached || response);
+        })
+        .catch(() => caches.match(event.request).then((cached) =>
+          cached || caches.match('./index.html') || Response.error()
+        ))
+    );
+    return;
+  }
+
+  // CDN varlıkları (Chart.js, yazı tipleri): önbellek öncelikli.
   event.respondWith(
     caches.match(event.request)
       .then((cached) => cached || fetch(event.request).then((response) => {

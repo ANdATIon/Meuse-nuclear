@@ -99,7 +99,7 @@ function renderBanner() {
 function plantSectionHtml(plant) {
   const key = esc(plant.key);
   const units = orderedUnits(plant);
-  const color = '#1d63b8';
+  const color = PAL.flow;
   const overlay = '';
   const riverHost = plant.river
     ? '<div class="river-host" data-river-host="' + key + '"></div>'
@@ -155,7 +155,7 @@ function plantSectionHtml(plant) {
 }
 
 function beSectionHtml() {
-  const color = '#1d63b8';
+  const color = PAL.flow;
   return '<section class="plant-section" id="plantSection_belgium" data-plant="belgium">' +
     '<div class="section-head">' +
       '<div><h2>Belçika</h2>' +
@@ -186,7 +186,7 @@ function beSectionHtml() {
 }
 
 function beMixSectionHtml() {
-  const color = '#1d63b8';
+  const color = PAL.flow;
   return '<section class="plant-section" id="plantSection_beMix" data-plant="beMix">' +
     '<div class="section-head">' +
       '<div><h2>Belçika elektrik üretimi</h2>' +
@@ -227,7 +227,7 @@ function beMixSectionHtml() {
 }
 
 function frMixSectionHtml() {
-  const color = '#1d63b8';
+  const color = PAL.flow;
   return '<section class="plant-section" id="plantSection_frMix" data-plant="frMix">' +
     '<div class="section-head">' +
       '<div><h2>Fransa elektrik üretimi</h2>' +
@@ -1471,7 +1471,7 @@ function renderCompareCard() {
       pointRadius: 0,
       pointHoverRadius: 4,
       pointHoverBackgroundColor: color,
-      pointHoverBorderColor: '#ffffff',
+      pointHoverBorderColor: PAL.surface,
       pointHoverBorderWidth: 2,
       tension: 0.2,
       fill: false,

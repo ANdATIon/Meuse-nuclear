@@ -27,10 +27,10 @@ function allOverviewUnits() {
 function unitColor(plant, index) {
   const unit = (plant.units || [])[index] || {};
   const known = {
-    chooz1: '#1d63b8',
-    chooz2: 'rgba(29, 99, 184, 0.6)',
-    doel4: '#0f766e',
-    tihange3: 'rgba(15, 118, 110, 0.6)'
+    chooz1: PAL.flow,
+    chooz2: PAL.flowA(0.6),
+    doel4: PAL.power,
+    tihange3: PAL.powerA(0.6)
   };
   if (known[unit.key]) return known[unit.key];
   return CONFIG.entsoe.unitColors[index % CONFIG.entsoe.unitColors.length];

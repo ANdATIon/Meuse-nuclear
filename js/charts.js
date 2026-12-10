@@ -52,7 +52,7 @@ const thresholdPlugin = {
       if (!Number.isFinite(y) || y < area.top - 1 || y > area.bottom + 1) continue;
 
       // 22 m³/s yellow dashed, 20 m³/s red dashed, thinner (1px)
-      const color = line.color || (line.value >= 21 ? '#D29922' : '#F85149');
+      const color = line.color || (line.value >= 21 ? '#9a6700' : '#b42318');
 
       ctx.beginPath();
       ctx.setLineDash([4, 4]);
@@ -126,7 +126,7 @@ const lastValueLabelPlugin = {
         pad,
         lx,
         ly,
-        color: ds.borderColor || '#E6EDF3'
+        color: ds.borderColor || '#14213d'
       });
     });
 
@@ -151,9 +151,9 @@ const lastValueLabelPlugin = {
 
     items.forEach((item) => {
       roundRectPath(ctx, item.lx, item.ly - 7, item.textW + item.pad * 2, 14, 2);
-      ctx.fillStyle = '#12171E';
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
-      ctx.strokeStyle = '#1C222B';
+      ctx.strokeStyle = '#d6dbe3';
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -183,13 +183,13 @@ const zeroLinePlugin = {
     ctx.beginPath();
     ctx.setLineDash([]);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(110,118,129,.55)';
+    ctx.strokeStyle = 'rgba(91,101,119,.55)';
     ctx.moveTo(area.left, y);
     ctx.lineTo(area.right, y);
     ctx.stroke();
 
     ctx.font = '600 10px "Inter", system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(230,237,243,.6)';
+    ctx.fillStyle = 'rgba(20,33,61,.65)';
     ctx.textBaseline = 'bottom';
     ctx.fillText('0 MW', area.left + 6, y - 3);
     ctx.restore();
@@ -220,7 +220,7 @@ function buildChart(canvasId, opts) {
         pointRadius: 0,
         pointHoverRadius: 4,
         pointHoverBackgroundColor: opts.color,
-        pointHoverBorderColor: '#12171E',
+        pointHoverBorderColor: '#ffffff',
         pointHoverBorderWidth: 1.5,
         spanGaps: false
       }]
@@ -236,7 +236,7 @@ function buildChart(canvasId, opts) {
           position: opts.legendPosition || 'top',
           align: 'end',
           labels: {
-            color: '#6E7681',
+            color: '#5b6577',
             usePointStyle: true,
             pointStyle: 'line',
             boxWidth: 18,
@@ -254,11 +254,11 @@ function buildChart(canvasId, opts) {
           enabled: !!opts.zeroLine
         },
         tooltip: {
-          backgroundColor: 'rgba(10, 14, 19, 0.92)',
-          borderColor: 'rgba(255, 255, 255, 0.06)',
+          backgroundColor: 'rgba(255, 255, 255, 0.97)',
+          borderColor: 'rgba(20, 33, 61, 0.18)',
           borderWidth: 1,
-          titleColor: '#E6EDF3',
-          bodyColor: '#E6EDF3',
+          titleColor: '#14213d',
+          bodyColor: '#14213d',
           padding: 11,
           cornerRadius: 2,
           displayColors: false,
@@ -290,10 +290,10 @@ function buildChart(canvasId, opts) {
         x: {
           type: 'linear',
           bounds: 'data',
-          grid: { color: '#141920', drawTicks: false },
+          grid: { color: '#e6e9ee', drawTicks: false },
           border: { display: false },
           ticks: {
-            color: '#6E7681',
+            color: '#5b6577',
             maxRotation: 0,
             autoSkip: true,
             maxTicksLimit: opts.maxTicks,
@@ -308,10 +308,10 @@ function buildChart(canvasId, opts) {
         y: Object.assign(
           {
             suggestedMax: opts.suggestedMax,
-            grid: { color: '#141920', drawTicks: false },
+            grid: { color: '#e6e9ee', drawTicks: false },
             border: { display: false },
             ticks: {
-              color: '#6E7681',
+              color: '#5b6577',
               padding: 8,
               font: { size: 10, family: 'JetBrains Mono' },
               maxTicksLimit: 6,
@@ -415,7 +415,7 @@ function initCharts() {
     pointRadius: 0,
     pointHoverRadius: 4,
     pointHoverBackgroundColor: CONFIG.colors.rolling,
-    pointHoverBorderColor: '#12171E',
+    pointHoverBorderColor: '#ffffff',
     pointHoverBorderWidth: 1.5,
     spanGaps: false,
     order: 1
@@ -461,7 +461,7 @@ function initWeatherChart() {
 
   const chart = buildChart('weatherChart', {
     label: 'Yağış (mm)',
-    color: '#58A6FF',
+    color: '#1d63b8',
     unit: 'mm',
     tension: 0,
     maxTicks: 8,
@@ -479,8 +479,8 @@ function initWeatherChart() {
   rain.type = 'bar';
   rain.label = 'Yağış (mm)';
   rain.yAxisID = 'y';
-  rain.backgroundColor = 'rgba(88, 166, 255, 0.3)';
-  rain.borderColor = '#58A6FF';
+  rain.backgroundColor = 'rgba(29, 99, 184, 0.3)';
+  rain.borderColor = '#1d63b8';
   rain.borderWidth = 1;
   rain.borderSkipped = false;
   rain.barPercentage = 1;
@@ -496,15 +496,15 @@ function initWeatherChart() {
     label: 'Debi (m³/s)',
     data: [],
     yAxisID: 'y1',
-    borderColor: '#3FB950',
+    borderColor: '#0f766e',
     backgroundColor: 'transparent',
     borderWidth: 1.5,
     fill: false,
     tension: 0.2,
     pointRadius: 0,
     pointHoverRadius: 4,
-    pointHoverBackgroundColor: '#3FB950',
-    pointHoverBorderColor: '#12171E',
+    pointHoverBackgroundColor: '#0f766e',
+    pointHoverBorderColor: '#ffffff',
     pointHoverBorderWidth: 1.5,
     spanGaps: false,
     $unit: 'm³/s',
@@ -513,7 +513,7 @@ function initWeatherChart() {
   });
 
   const axisTicks = {
-    color: '#6E7681',
+    color: '#5b6577',
     padding: 8,
     font: { size: 10, family: 'JetBrains Mono' },
     maxTicksLimit: 6,
@@ -523,14 +523,14 @@ function initWeatherChart() {
   chart.options.scales.y = {
     position: 'left',
     beginAtZero: true,
-    grid: { color: '#141920', drawTicks: false },
+    grid: { color: '#e6e9ee', drawTicks: false },
     border: { display: false },
     ticks: axisTicks
   };
   chart.options.scales.y1 = {
     position: 'right',
     beginAtZero: true,
-    grid: { color: '#141920', drawTicks: false, drawOnChartArea: false },
+    grid: { color: '#e6e9ee', drawTicks: false, drawOnChartArea: false },
     border: { display: false },
     ticks: axisTicks
   };
@@ -651,7 +651,7 @@ function initPlantCharts() {
         pointRadius: 0,
         pointHoverRadius: 4,
         pointHoverBackgroundColor: color,
-        pointHoverBorderColor: '#12171E',
+        pointHoverBorderColor: '#ffffff',
         pointHoverBorderWidth: 1.5,
         spanGaps: false,
         $unit: 'MW',
@@ -679,7 +679,7 @@ function initBeNuclearChart() {
 
   charts.beNuclear = buildChart(canvasId, {
     label: 'Belçika nükleer toplamı (MW)',
-    color: '#58A6FF',
+    color: '#1d63b8',
     unit: 'MW',
     tension: 0.16,
     maxTicks: 8,

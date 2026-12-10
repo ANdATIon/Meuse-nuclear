@@ -1,23 +1,26 @@
 :root{
-    --bg:#0A0E13;
-    --card:#12171E;
-    --card-hover:#161C24;
-    --line:#1C222B;
-    --text:#E6EDF3;
-    --muted:#6E7681;
-    --ok:#3FB950;
-    --bad:#F85149;
-    --warn:#D29922;
-    --stale:#6E7681;
-    --flow:#58A6FF;
-    --power:#58A6FF;
-    --panel:#12171E;
-    --stroke:#1C222B;
+    /* Editoryal: açık kâğıt zemin, lacivert mürekkep, teal vurgu */
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --card-hover:#eef1f5;
+    --line:#d6dbe3;
+    --text:#14213d;
+    --muted:#5b6577;
+    --ok:#0f766e;
+    --bad:#b42318;
+    --warn:#9a6700;
+    --stale:#7b8494;
+    --flow:#1d63b8;
+    --power:#0f766e;
+    --panel:#ffffff;
+    --stroke:#d6dbe3;
     --h:var(--flow);
     --q:var(--flow);
     --d:var(--flow);
     --danger:var(--bad);
-    --radius:4px;
+    --radius:2px;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   }
 
   *{box-sizing:border-box}
@@ -42,7 +45,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:16px;
     padding:7px 12px;margin:0;
     border:0;border-bottom:1px solid var(--line);
-    background:rgba(10,14,19,.85);
+    background:rgba(246,247,249,.92);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     font-size:12px;font-weight:600;white-space:nowrap;overflow-x:auto;
   }
@@ -59,7 +62,7 @@
   .top-strip-item b{color:var(--text);font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
   .top-strip-btn{
     padding:4px 10px;border-radius:2px;font-size:.7rem;font-weight:600;line-height:1.4;
-    color:#0A0E13;background:var(--power);border:0;
+    color:#ffffff;background:var(--power);border:0;
   }
   .top-strip-btn:hover{filter:brightness(1.06);transform:none}
   .offline-badge{
@@ -104,7 +107,7 @@
 
   button{
     font:inherit;font-size:.78rem;font-weight:600;
-    color:#0A0E13;background:var(--power);
+    color:#ffffff;background:var(--power);
     border:0;border-radius:2px;padding:9px 17px;cursor:pointer;
     transition:filter .15s ease, opacity .15s ease;
   }
@@ -218,9 +221,9 @@
   .seg-btn:hover{background:var(--card-hover);transform:none;filter:none;color:var(--text)}
   .seg-btn.is-active{
     background:var(--power);
-    color:#0A0E13;
+    color:#ffffff;
   }
-  .seg-btn.is-active:hover{background:var(--power);color:#0A0E13}
+  .seg-btn.is-active:hover{background:var(--power);color:#ffffff}
 
   .custom-range{
     display:flex;flex-wrap:wrap;align-items:center;gap:10px;
@@ -234,7 +237,7 @@
 
   input[type="datetime-local"]{
     font:inherit;font-size:.75rem;font-weight:500;
-    color:var(--text);color-scheme:dark;
+    color:var(--text);color-scheme:light;
     background:var(--bg);
     border:1px solid var(--line);border-radius:2px;
     padding:7px 9px;
@@ -420,7 +423,7 @@
   .mix-tooltip{
     position:absolute;z-index:20;min-width:190px;max-width:270px;
     padding:8px 10px;border:none;border-radius:4px;
-    background:var(--card);box-shadow:0 10px 28px rgba(0,0,0,.45);
+    background:var(--card);box-shadow:0 10px 28px rgba(20,33,61,.14);
     pointer-events:none;font-size:.72rem;line-height:1.45;color:var(--muted);
   }
   .mix-tooltip[hidden]{display:none}
@@ -865,4 +868,118 @@
     .card-head .toggle{order:3;flex-basis:100%;margin-top:6px;margin-left:0;padding:6px 0}
     .card-head .toggle input{width:16px;height:16px}
     .unit-row .status-badge{margin-left:0}
+  }
+
+
+  /* =====================================================
+     Editoryal katman: serif başlıklar, ince çizgiler,
+     dolgusuz kartlar, büyük sayılar
+     ===================================================== */
+  body{font-family:var(--sans);line-height:1.5}
+  .wrap{max-width:1120px}
+
+  /* üst şerit */
+  .top-strip{font-weight:500;border-bottom:1px solid var(--line)}
+  .top-strip-btn{border-radius:2px;background:var(--text);color:#fff}
+  .top-strip-btn:hover{filter:none;background:var(--power)}
+
+  /* başlık */
+  .topbar{padding:34px 2px 22px;border-bottom:2px solid var(--text);margin-bottom:8px}
+  h1{
+    font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.4vw,2.7rem);
+    line-height:1.12;letter-spacing:-.4px;max-width:22ch;text-wrap:balance;
+  }
+  .sub{font-size:.86rem;letter-spacing:0;max-width:60ch;line-height:1.5;margin-top:8px}
+  .pulse{width:10px;height:10px}
+
+  /* bölüm başlıkları */
+  .section-head{align-items:baseline;padding-top:14px;margin-bottom:14px}
+  .section-head h2,
+  .plant-section .section-head h2{
+    font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.2px;
+    text-transform:none;color:var(--text);line-height:1.2;
+  }
+  .section-sub,.section-meta{
+    font-size:.78rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);
+  }
+  .plant-section{margin:40px 0 8px;border-top:2px solid var(--text)}
+  .plant-section .section-head{padding-top:16px}
+  .river-panel,.weather-panel{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+
+  /* kartlar: dolgusuz, üstte ince çizgi */
+  .card,.hero-card,.reactor-card{
+    background:transparent;border-radius:0;
+    border-top:1px solid var(--text);
+    padding:14px 18px 14px 0;
+  }
+  .reactor-grid,.hero,.grid{gap:0 28px}
+  .reactor-grid{row-gap:6px}
+  .grid{row-gap:22px}
+  .hero{row-gap:18px}
+  .card-head h2{
+    font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--text);
+  }
+  .card-head .card-source,.card-head .tag,
+  .reactor-plant,.reactor-country,.reactor-source,.reactor-superseded,
+  .hero-label,.status-sub,.status-note,.cross-row,.unit-note,.notice-meta,
+  .unit-metric-label,.reactor-metric-label,.weather-metric span{
+    text-transform:none;letter-spacing:0;font-weight:500;
+  }
+  .hero-label{font-size:.78rem;color:var(--muted)}
+  .hero-label i{display:none}
+
+  /* büyük sayılar serif */
+  .hero-value,.reactor-net,.mix-total-value,.weather-temp,.status-value{
+    font-family:var(--serif);font-weight:600;letter-spacing:-.5px;
+  }
+  .reactor-net{font-size:clamp(2.1rem,4.6vw,2.9rem);color:var(--text)}
+  .reactor-net.negative{color:var(--bad)}
+  .hero-value .unit,.reactor-net .unit,.mix-total-value .unit,.weather-temp .unit{
+    font-family:var(--sans);font-weight:400;opacity:1;color:var(--muted);
+  }
+  .reactor-name{font-family:var(--serif);font-size:1.15rem;font-weight:600}
+  .reactor-cap{height:2px;background:var(--line)}
+  .reactor-metric b,.unit-mw{font-weight:600}
+
+  /* kontroller */
+  .seg{background:transparent;padding:0;gap:0;border:1px solid var(--line);border-radius:2px}
+  .seg-btn{border-radius:0;color:var(--muted);font-weight:500;border-right:1px solid var(--line)}
+  .seg-btn:last-child{border-right:0}
+  .seg-btn:hover{background:var(--card-hover);color:var(--text)}
+  .seg-btn.is-active,.seg-btn.is-active:hover{background:var(--text);color:#fff}
+  .stations{background:transparent;padding:0;border-bottom:1px solid var(--line);border-radius:0;gap:0}
+  .station-tab{border-radius:0;border-bottom:2px solid transparent;padding:10px 14px 8px 0;margin-right:18px;flex:0 1 auto}
+  .station-tab:hover{background:transparent;color:var(--text)}
+  .station-tab.is-active{background:transparent;border-bottom-color:var(--text)}
+  .mix-toggle{background:transparent;border:1px solid var(--line);border-radius:2px}
+  input[type="datetime-local"]{background:#fff;border-radius:2px}
+  .chip{background:transparent;border:1px solid var(--line)}
+  .offline-badge{background:transparent}
+  button{background:var(--text);color:#fff;border-radius:2px}
+  button:hover{filter:none;background:var(--power)}
+  .seg-btn,.station-tab{background:transparent;color:var(--muted)}
+  .seg-btn:hover,.station-tab:hover{background:var(--card-hover)}
+
+  /* içerik */
+  .notice{background:#fff;border:1px solid var(--line);border-left-width:3px;border-radius:0}
+  .weather-day{background:#fff;border:1px solid var(--line)}
+  .overlay{background:var(--bg)}
+  .chart-empty{background:var(--bg)}
+  .banner{background:#fff;border-radius:0}
+  .mix-tooltip{background:#fff;border:1px solid var(--line)}
+  .reactor-loading,.plant-loading{background:transparent;border-top:1px solid var(--text);border-radius:0}
+  .spark-line{stroke:var(--power)}
+  .spark-dot{fill:var(--power);stroke:#fff}
+  .hero-value.skeleton,.unit-mw.skeleton{color:var(--line)}
+  footer{text-align:left;border-top:2px solid var(--text);padding-top:14px;margin-top:44px}
+  footer a{color:var(--text);border-bottom:1px solid var(--muted)}
+
+  @media (max-width:700px){
+    .topbar{padding:22px 2px 16px}
+    .reactor-grid,.hero,.grid{gap:0}
+    .card,.hero-card,.reactor-card{padding-right:0}
+    .reactor-grid{column-gap:16px !important}
+    .seg{flex-wrap:wrap}
+    .seg-btn{border-bottom:1px solid var(--line)}
   }

@@ -198,7 +198,7 @@ async function init() {
 
   Chart.defaults.font.family = '"Inter", system-ui, -apple-system, sans-serif';
   Chart.defaults.font.size = 11;
-  Chart.defaults.color = '#6E7681';
+  Chart.defaults.color = '#5b6577';
   Chart.register(thresholdPlugin);
   Chart.register(zeroLinePlugin);
 

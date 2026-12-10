@@ -777,6 +777,8 @@ function renderCrossings() {
   /* ------------------------------------------------------------------
      Reaktör kartları ve sparkline
      ------------------------------------------------------------------ */
+const SPARK_STORE = [];
+
 function sparklineSvg(points) {
   const pts = (points || []).filter(
     (p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])
@@ -786,8 +788,8 @@ function sparklineSvg(points) {
   }
 
   const w = 280;
-  const h = 50;
-  const pad = 4;
+  const h = 56;
+  const pad = 5;
   const minX = pts[0][0];
   const maxX = pts[pts.length - 1][0];
   const values = pts.map((p) => p[1]).concat([0]);
@@ -803,17 +805,90 @@ function sparklineSvg(points) {
   const path = pts.map((p, i) =>
     (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(p[1]).toFixed(1)
   ).join(' ');
+  const area = path + ' L' + sx(maxX).toFixed(1) + ' ' + sy(0).toFixed(1) +
+    ' L' + sx(minX).toFixed(1) + ' ' + sy(0).toFixed(1) + ' Z';
 
   const zeroY = sy(0).toFixed(1);
   const last = pts[pts.length - 1];
+  const idx = SPARK_STORE.push({ pts, w, h, sx, sy }) - 1;
 
-  return '<svg class="spark" viewBox="0 0 280 50" preserveAspectRatio="none" ' +
-    'role="img" aria-label="Son 7 gün net üretim">' +
-    '<line class="spark-zero" x1="0" y1="' + zeroY + '" x2="280" y2="' + zeroY + '"></line>' +
+  return '<div class="spark-wrap" data-spark="' + idx + '">' +
+    '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" ' +
+    'role="img" aria-label="Son 7 gün net üretim. Fareyle veya dokunarak değerleri görün.">' +
+    '<line class="spark-zero" x1="0" y1="' + zeroY + '" x2="' + w + '" y2="' + zeroY + '"></line>' +
+    '<path class="spark-area" d="' + area + '"></path>' +
     '<path class="spark-line" d="' + path + '"></path>' +
-    '<circle class="spark-dot" cx="' + sx(last[0]).toFixed(1) + '" cy="' +
-      sy(last[1]).toFixed(1) + '" r="2.4"></circle>' +
-    '</svg>';
+    '</svg>' +
+    '<span class="spark-end" style="left:' + (sx(last[0]) / w * 100).toFixed(2) + '%;top:' +
+      (sy(last[1]) / h * 100).toFixed(2) + '%"></span>' +
+    '<span class="spark-cursor" hidden></span>' +
+    '<span class="spark-point" hidden></span>' +
+    '<div class="spark-tip" hidden></div>' +
+    '</div>';
+}
+
+/** Sparkline üzerinde fare/dokunma ile değer okuma (olay delegasyonu). */
+function initSparkHover() {
+  const root = ui.reactorGrid;
+  if (!root || root.$sparkBound) return;
+  root.$sparkBound = true;
+
+  const hide = (wrap) => {
+    wrap.querySelectorAll('.spark-cursor,.spark-point,.spark-tip').forEach((el) => { el.hidden = true; });
+  };
+
+  const show = (wrap, evt) => {
+    const data = SPARK_STORE[Number(wrap.dataset.spark)];
+    if (!data) return;
+    const rect = wrap.getBoundingClientRect();
+    if (!rect.width) return;
+    const fx = Math.max(0, Math.min(1, (evt.clientX - rect.left) / rect.width)) * data.w;
+
+    // En yakın nokta (x'e göre ikili arama)
+    const pts = data.pts;
+    let lo = 0;
+    let hi = pts.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (data.sx(pts[mid][0]) < fx) lo = mid; else hi = mid;
+    }
+    const pt = Math.abs(data.sx(pts[lo][0]) - fx) <= Math.abs(data.sx(pts[hi][0]) - fx) ? pts[lo] : pts[hi];
+
+    const leftPct = data.sx(pt[0]) / data.w * 100;
+    const topPct = data.sy(pt[1]) / data.h * 100;
+    const cursor = wrap.querySelector('.spark-cursor');
+    const dot = wrap.querySelector('.spark-point');
+    const tip = wrap.querySelector('.spark-tip');
+    cursor.style.left = leftPct + '%';
+    dot.style.left = leftPct + '%';
+    dot.style.top = topPct + '%';
+    tip.innerHTML = '<b>' + nfMW.format(pt[1]) + ' MW</b><span>' + fmtFull.format(new Date(pt[0])) + '</span>';
+    cursor.hidden = false;
+    dot.hidden = false;
+    tip.hidden = false;
+    // Tooltip kenarlardan taşmasın
+    const tw = tip.offsetWidth;
+    const px = leftPct / 100 * rect.width;
+    tip.style.left = Math.max(0, Math.min(rect.width - tw, px - tw / 2)) + 'px';
+  };
+
+  const target = (evt) => (evt.target && evt.target.closest ? evt.target.closest('.spark-wrap') : null);
+
+  root.addEventListener('pointermove', (evt) => {
+    const wrap = target(evt);
+    if (wrap) show(wrap, evt);
+  });
+  root.addEventListener('pointerdown', (evt) => {
+    const wrap = target(evt);
+    if (wrap) show(wrap, evt);
+  });
+  root.addEventListener('pointerout', (evt) => {
+    const wrap = target(evt);
+    if (wrap && !wrap.contains(evt.relatedTarget)) hide(wrap);
+  });
+  root.addEventListener('pointercancel', () => {
+    root.querySelectorAll('.spark-wrap').forEach(hide);
+  });
 }
 
 function renderTopStrip(units, genUnits, notices, now, es) {
@@ -959,6 +1034,7 @@ function renderReactors() {
 
   const sparkFrom = now - 7 * DAY;
 
+  SPARK_STORE.length = 0;
   ui.reactorGrid.innerHTML = units.map((unit) => {
     const plant = unit.plant || {};
     const genUnit = genUnits.get(unit.key);
@@ -1467,9 +1543,11 @@ function renderCompareCard() {
       data,
       borderColor: color,
       backgroundColor: 'transparent',
-      borderWidth: 1.7,
+      borderWidth: 2,
+      borderJoinStyle: 'round',
       pointRadius: 0,
-      pointHoverRadius: 4,
+      pointHoverRadius: 5,
+      pointHitRadius: 16,
       pointHoverBackgroundColor: color,
       pointHoverBorderColor: PAL.surface,
       pointHoverBorderWidth: 2,

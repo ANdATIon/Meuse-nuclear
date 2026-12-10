@@ -1013,3 +1013,107 @@
   /* tema düğmesi */
   .top-strip-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
   .top-strip-btn.ghost:hover{background:var(--card-hover);color:var(--text)}
+
+  /* =====================================================
+     Editoryal grafikler, sparkline ve duyarlı yerleşim
+     ===================================================== */
+  canvas{touch-action:pan-y}
+  .chart-box{height:300px}
+  .card.wide .chart-box{height:320px}
+  #qCard .chart-box{height:420px}
+  .card-head{flex-wrap:wrap;row-gap:4px}
+  .card-head .tag{font-family:var(--sans);font-weight:500}
+  .card-foot{font-family:var(--sans);border-top:1px solid var(--line)}
+  .card-foot b{font-family:"JetBrains Mono",monospace}
+
+  /* reaktör kartı sparkline */
+  .reactor-spark{margin-top:8px}
+  .spark-wrap{position:relative;touch-action:pan-y;cursor:crosshair}
+  .reactor-spark .spark{height:56px}
+  .spark-area{fill:var(--power);opacity:.1;stroke:none}
+  .spark-line{stroke:var(--power);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .spark-end,.spark-point{
+    position:absolute;border-radius:50%;background:var(--power);
+    border:2px solid var(--bg);pointer-events:none;box-sizing:content-box;
+  }
+  .spark-end{width:6px;height:6px;margin:-5px 0 0 -5px}
+  .spark-point{width:8px;height:8px;margin:-6px 0 0 -6px}
+  .spark-cursor{
+    position:absolute;top:0;bottom:0;width:0;pointer-events:none;
+    border-left:1px dashed var(--muted);
+  }
+  .spark-tip{
+    position:absolute;bottom:calc(100% + 6px);z-index:6;pointer-events:none;
+    display:flex;flex-direction:column;gap:1px;white-space:nowrap;
+    padding:6px 9px;background:var(--card);border:1px solid var(--line);
+    box-shadow:0 6px 18px var(--shadow);font-size:.7rem;color:var(--muted);
+  }
+  .spark-tip b{color:var(--text);font:600 .8rem "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+
+  /* üretim karması çubukları: daha okunur, dokunmaya uygun */
+  .mix-row{padding:3px 0;cursor:default}
+  .mix-track{height:8px}
+  .mix-row:hover .mix-label{color:var(--text)}
+  .mix-row.is-active .mix-track{box-shadow:0 0 0 1px var(--text)}
+
+  /* üst şerit: dar ekranda satıra sar, taşma olmasın */
+  @media (max-width:1024px){
+    .top-strip{flex-wrap:wrap;overflow-x:visible;white-space:normal;row-gap:6px}
+    .top-strip-right{flex-wrap:wrap;gap:6px 14px;margin-left:auto}
+    .top-strip-left{flex-wrap:wrap;gap:6px 12px}
+    .section-meta{white-space:normal}
+  }
+
+  /* ---------- tablet (701–1024) ---------- */
+  @media (min-width:701px) and (max-width:1024px){
+    body{padding:0 20px 44px}
+    .reactor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid{grid-template-columns:1fr}
+    .hero{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero .hero-card.status{grid-column:1/-1}
+    #qCard .chart-box{height:380px}
+    .top-strip{font-size:11.5px}
+    .weather-forecast{grid-template-columns:repeat(5,minmax(0,1fr))}
+  }
+
+  /* ---------- telefon (≤700) ---------- */
+  @media (max-width:700px){
+    body{padding:0 14px 40px}
+    .chart-box{height:260px;min-height:220px}
+    .card.wide .chart-box{height:270px}
+    #qCard .chart-box{height:330px}
+    .card-head h2{font-size:.74rem}
+    .section-head h2,.plant-section .section-head h2{font-size:1.3rem}
+    h1{font-size:1.7rem;max-width:none}
+    .reactor-name{font-size:1.05rem}
+    .reactor-net{font-size:1.9rem}
+    .reactor-metrics{gap:12px}
+    .spark-tip{font-size:.68rem}
+    .mix-track{height:9px}
+    .top-strip{padding:6px 2px}
+    .top-strip-btn{padding:7px 12px}
+    .station-tab{margin-right:12px}
+    .top-strip{position:static}
+    .top-strip-right{width:100%;justify-content:space-between;margin-left:0}
+    .top-strip-right > .top-strip-item{display:none}
+    .seg{display:grid;grid-template-columns:repeat(3,1fr)}
+    .seg-btn{border-bottom:1px solid var(--line);min-height:44px}
+    .seg-btn:nth-child(3n){border-right:0}
+    .seg-btn:nth-last-child(-n+3){border-bottom:0}
+    .mix-toggle{display:inline-flex}
+    .mix-toggle .seg-btn{border-bottom:0;min-height:36px;padding:6px 12px}
+    .viewbar .seg{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* ---------- küçük telefon (≤460): reaktörler tek sütun ---------- */
+  @media (max-width:460px){
+    .reactor-grid{grid-template-columns:1fr !important}
+    .weather-forecast{grid-template-columns:repeat(5,minmax(52px,1fr));overflow-x:auto}
+    .top-strip-left{gap:10px}
+    #qCard .chart-box{height:300px}
+  }
+
+  /* hareket azaltma tercihi */
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }

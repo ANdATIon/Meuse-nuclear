@@ -28,9 +28,9 @@ function unitColor(plant, index) {
   const unit = (plant.units || [])[index] || {};
   const known = {
     chooz1: PAL.flow,
-    chooz2: PAL.flowA(0.6),
-    doel4: PAL.power,
-    tihange3: PAL.powerA(0.6)
+    chooz2: PAL.power,
+    doel4: PAL.flow,
+    tihange3: PAL.power
   };
   if (known[unit.key]) return known[unit.key];
   return CONFIG.entsoe.unitColors[index % CONFIG.entsoe.unitColors.length];

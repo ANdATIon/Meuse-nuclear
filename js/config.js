@@ -127,8 +127,8 @@ const CONFIG = {
     envPattern: /environ|environmental|[ée]colog|ecological|çevresel|cevresel|milieu/i,
 
     // Bitki/ünite listesi backend'den (/api/entsoe/plants) gelir.
-    unitColors: [PAL.flow, PAL.flowA(0.6), PAL.power, PAL.powerA(0.6)],
-    plantColors: { chooz: PAL.flow, tihange: PAL.powerA(0.6), doel: PAL.power },
+    unitColors: [PAL.flow, PAL.power, PAL.warn, PAL.muted],
+    plantColors: { chooz: PAL.flow, tihange: PAL.power, doel: PAL.flow },
     neutralColor: PAL.muted,
 
     // ENTSO-E ReasonCode (A95/B18/B19/B20) çevirileri; bilinmeyen kod ham gösterilir.

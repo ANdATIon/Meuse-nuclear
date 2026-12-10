@@ -199,6 +199,97 @@ const zeroLinePlugin = {
 /* ------------------------------------------------------------------
    Grafik Yapıcılar
    ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------
+   Editoryal grafik eklentileri
+   - crosshair: fare/dokunma konumunda dikey kılavuz çizgisi
+   - responsiveTicks: dar ekranda daha az etiket
+   ------------------------------------------------------------------ */
+const crosshairPlugin = {
+  id: 'crosshair',
+  beforeDatasetsDraw(chart) {
+    const tip = chart.tooltip;
+    const active = tip && typeof tip.getActiveElements === 'function' ? tip.getActiveElements() : [];
+    if (!active.length) return;
+    const x = active[0].element && active[0].element.x;
+    const area = chart.chartArea;
+    if (!Number.isFinite(x) || !area || x < area.left - 1 || x > area.right + 1) return;
+    const ctx = chart.ctx;
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = PAL.muted;
+    ctx.moveTo(x, area.top);
+    ctx.lineTo(x, area.bottom);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+const responsiveTicksPlugin = {
+  id: 'responsiveTicks',
+  beforeUpdate(chart) {
+    const w = chart.width || (chart.canvas && chart.canvas.clientWidth) || 0;
+    const sc = chart.options && chart.options.scales;
+    if (!sc || !w) return;
+    const narrow = w < 460;
+    const mid = w < 760;
+    if (sc.x && sc.x.ticks) {
+      if (chart.$baseTicks === undefined) chart.$baseTicks = sc.x.ticks.maxTicksLimit || 8;
+      sc.x.ticks.maxTicksLimit = narrow ? Math.min(chart.$baseTicks, 5) : mid ? Math.min(chart.$baseTicks, 7) : chart.$baseTicks;
+      sc.x.ticks.font = Object.assign({}, sc.x.ticks.font, { size: narrow ? 10 : 11 });
+    }
+    ['y', 'y1'].forEach((id) => {
+      if (sc[id] && sc[id].ticks) {
+        sc[id].ticks.maxTicksLimit = narrow ? 4 : 6;
+        sc[id].ticks.font = Object.assign({}, sc[id].ticks.font, { size: narrow ? 10 : 11 });
+      }
+    });
+  }
+};
+
+/**
+ * Özel etkileşim modu: her görünür seri için imlece x ekseninde en yakın nokta.
+ * Farklı örnekleme aralıklı seriler (ham debi / 12 günlük ortalama gibi) aynı
+ * zaman damgasında hizalı gösterilir; boşluk içindeki serilerde değer gösterilmez.
+ */
+function registerXAlignedMode() {
+  if (typeof Chart === 'undefined' || !Chart.Interaction || Chart.Interaction.modes.xAligned) return;
+  Chart.Interaction.modes.xAligned = function (chart, evt) {
+    const x = evt.x;
+    const area = chart.chartArea;
+    const out = [];
+    if (!area || x < area.left - 8 || x > area.right + 8) return out;
+    chart.getSortedVisibleDatasetMetas().forEach((meta) => {
+      let best = null;
+      let bestD = Infinity;
+      const data = meta.data || [];
+      for (let i = 0; i < data.length; i++) {
+        const el = data[i];
+        if (!el || el.skip || !Number.isFinite(el.x) || !Number.isFinite(el.y)) continue;
+        const d = Math.abs(el.x - x);
+        if (d < bestD) { bestD = d; best = { element: el, datasetIndex: meta.index, index: i }; }
+      }
+      if (best && bestD <= 48) out.push(best);
+    });
+    return out;
+  };
+}
+
+/** Tek serili grafiklerde çizginin altına yumuşak gradyan dolgu. */
+function softFill(color) {
+  return (ctx) => {
+    const chart = ctx.chart;
+    const area = chart.chartArea;
+    if (!area) return 'transparent';
+    const g = chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+    const base = /^#/.test(color) ? color : PAL.flow;
+    g.addColorStop(0, hexToRgba(base, THEME === 'dark' ? 0.24 : 0.16));
+    g.addColorStop(1, hexToRgba(base, 0));
+    return g;
+  };
+}
+
 function zeroLinePluginStub() {}
 
 /**
@@ -213,15 +304,18 @@ function buildChart(canvasId, opts) {
         label: opts.label,
         data: [],
         borderColor: opts.color,
-        borderWidth: 1.5,
-        backgroundColor: 'transparent',
-        fill: false,
+        borderWidth: 2,
+        borderJoinStyle: 'round',
+        borderCapStyle: 'round',
+        backgroundColor: opts.fill === false ? 'transparent' : softFill(opts.color),
+        fill: opts.fill === false ? false : 'start',
         tension: opts.tension,
         pointRadius: 0,
-        pointHoverRadius: 4,
+        pointHoverRadius: 5,
+        pointHitRadius: 16,
         pointHoverBackgroundColor: opts.color,
         pointHoverBorderColor: PAL.surface,
-        pointHoverBorderWidth: 1.5,
+        pointHoverBorderWidth: 2,
         spanGaps: false
       }]
     },
@@ -229,20 +323,21 @@ function buildChart(canvasId, opts) {
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 200 },
-      interaction: { mode: 'index', intersect: false },
+      interaction: { mode: 'xAligned', intersect: false, axis: 'x' },
+      layout: { padding: { top: 6, right: 4 } },
       plugins: {
         legend: opts.legend ? {
           display: true,
           position: opts.legendPosition || 'top',
-          align: 'end',
+          align: 'start',
           labels: {
-            color: PAL.muted,
+            color: PAL.ink,
             usePointStyle: true,
             pointStyle: 'line',
-            boxWidth: 18,
+            boxWidth: 22,
             boxHeight: 8,
-            padding: 14,
-            font: { size: 10, family: 'Inter' }
+            padding: 16,
+            font: { size: 12, family: 'Inter', weight: '500' }
           }
         } : { display: false },
         lastValueLabel: { enabled: true },
@@ -259,9 +354,18 @@ function buildChart(canvasId, opts) {
           borderWidth: 1,
           titleColor: PAL.ink,
           bodyColor: PAL.ink,
-          padding: 11,
+          titleFont: { family: '"Source Serif 4", Georgia, serif', size: 13, weight: '600' },
+          bodyFont: { family: '"JetBrains Mono", monospace', size: 12 },
+          titleMarginBottom: 6,
+          bodySpacing: 5,
+          padding: 12,
           cornerRadius: 2,
-          displayColors: false,
+          caretSize: 0,
+          caretPadding: 10,
+          boxPadding: 4,
+          usePointStyle: true,
+          displayColors: !!opts.legend,
+          position: 'nearest',
           callbacks: {
             title: (items) => (items.length ? opts.titleFormat(items[0].parsed.x) : ''),
             label: (item) => {
@@ -270,7 +374,10 @@ function buildChart(canvasId, opts) {
                 const raw = item.raw || {};
                 const gen = Number.isFinite(raw.gen) ? raw.gen : 0;
                 const cons = Number.isFinite(raw.cons) ? raw.cons : 0;
-                return 'Net: ' + nfMW.format(item.parsed.y) + ' MW (üretim ' +
+                const who = item.chart.data.datasets.length > 1
+                  ? String(item.dataset.label || '').replace(/\s*\(MW\)$/, '') + ' · '
+                  : '';
+                return who + 'Net: ' + nfMW.format(item.parsed.y) + ' MW (üretim ' +
                   nfMW.format(gen) + ' MW, iç tüketim ' + nfMW.format(cons) + ' MW)';
               }
               const fmt = typeof item.dataset.$fmt === 'function'
@@ -290,15 +397,15 @@ function buildChart(canvasId, opts) {
         x: {
           type: 'linear',
           bounds: 'data',
-          grid: { color: PAL.grid, drawTicks: false },
-          border: { display: false },
+          grid: { display: false },
+          border: { display: true, color: PAL.line },
           ticks: {
             color: PAL.muted,
             maxRotation: 0,
             autoSkip: true,
             maxTicksLimit: opts.maxTicks,
-            padding: 8,
-            font: { size: 10, family: 'Inter' },
+            padding: 10,
+            font: { size: 11, family: 'Inter' },
             callback: function (value) {
               const fmt = (this.chart && this.chart.$tickFmt) || opts.tickFormat;
               return fmt(value);
@@ -312,8 +419,8 @@ function buildChart(canvasId, opts) {
             border: { display: false },
             ticks: {
               color: PAL.muted,
-              padding: 8,
-              font: { size: 10, family: 'JetBrains Mono' },
+              padding: 10,
+              font: { size: 11, family: 'JetBrains Mono' },
               maxTicksLimit: 6,
               callback: (value) => opts.yFormat(value)
             }
@@ -323,11 +430,12 @@ function buildChart(canvasId, opts) {
         )
       }
     },
-    plugins: opts.extraPlugins || []
+    plugins: [crosshairPlugin, responsiveTicksPlugin].concat(opts.extraPlugins || [])
   });
 }
 
 function initCharts() {
+  registerXAlignedMode();
   if (typeof Chart !== 'undefined' && typeof lastValueLabelPlugin !== 'undefined') {
     Chart.register(lastValueLabelPlugin);
   }
@@ -401,6 +509,8 @@ function initCharts() {
   // Ham seri: yeşil 1.5px, ortalama çizgisinin altında
   charts.q.data.datasets[0].borderColor = COLORS.q;
   charts.q.data.datasets[0].borderWidth = 1.5;
+  charts.q.data.datasets[0].fill = false;
+  charts.q.data.datasets[0].backgroundColor = 'transparent';
   charts.q.data.datasets[0].order = 2;
 
   // Q grafiğine ikinci seri: 12 günlük hareketli ortalama — mavi %50, 2px, ham debinin üstünde
@@ -412,11 +522,13 @@ function initCharts() {
     backgroundColor: 'transparent',
     fill: false,
     tension: 0.3,
+    borderJoinStyle: 'round',
     pointRadius: 0,
-    pointHoverRadius: 4,
+    pointHoverRadius: 5,
+    pointHitRadius: 16,
     pointHoverBackgroundColor: CONFIG.colors.rolling,
     pointHoverBorderColor: PAL.surface,
-    pointHoverBorderWidth: 1.5,
+    pointHoverBorderWidth: 2,
     spanGaps: false,
     order: 1
   });
@@ -435,6 +547,7 @@ function initCharts() {
 
   // Karşılaştırma grafiği: veri setleri istasyonlara göre dinamik oluşturulur.
   charts.cmp = buildChart('cmpChart', {
+    fill: false,
     label: 'Debi (m³/s)',
     color: COLORS.h,
     unit: 'm³/s',
@@ -460,6 +573,7 @@ function initWeatherChart() {
   }
 
   const chart = buildChart('weatherChart', {
+    fill: false,
     label: 'Yağış (mm)',
     color: PAL.flow,
     unit: 'mm',
@@ -479,7 +593,7 @@ function initWeatherChart() {
   rain.type = 'bar';
   rain.label = 'Yağış (mm)';
   rain.yAxisID = 'y';
-  rain.backgroundColor = PAL.flowA(0.3);
+  rain.backgroundColor = PAL.flowA(0.35);
   rain.borderColor = PAL.flow;
   rain.borderWidth = 1;
   rain.borderSkipped = false;
@@ -498,14 +612,16 @@ function initWeatherChart() {
     yAxisID: 'y1',
     borderColor: PAL.power,
     backgroundColor: 'transparent',
-    borderWidth: 1.5,
+    borderWidth: 2,
+    borderJoinStyle: 'round',
     fill: false,
     tension: 0.2,
     pointRadius: 0,
-    pointHoverRadius: 4,
+    pointHoverRadius: 5,
+    pointHitRadius: 16,
     pointHoverBackgroundColor: PAL.power,
     pointHoverBorderColor: PAL.surface,
-    pointHoverBorderWidth: 1.5,
+    pointHoverBorderWidth: 2,
     spanGaps: false,
     $unit: 'm³/s',
     $fmt: (v) => nfQ.format(v),
@@ -514,8 +630,8 @@ function initWeatherChart() {
 
   const axisTicks = {
     color: PAL.muted,
-    padding: 8,
-    font: { size: 10, family: 'JetBrains Mono' },
+    padding: 10,
+    font: { size: 11, family: 'JetBrains Mono' },
     maxTicksLimit: 6,
     callback: (value) => nfTick.format(value)
   };
@@ -535,6 +651,11 @@ function initWeatherChart() {
     ticks: axisTicks
   };
   chart.options.plugins.legend.labels.pointStyle = 'rectRounded';
+  chart.options.plugins.legend.labels.generateLabels = (c) => {
+    const items = Chart.defaults.plugins.legend.labels.generateLabels(c);
+    items.forEach((it) => { it.fillStyle = it.strokeStyle; });
+    return items;
+  };
   chart.options.plugins.lastValueLabel = { enabled: false };
   chart.options.plugins.zeroLine = { enabled: false };
   chart.options.plugins.hubeauThresholds = { enabled: false, lines: [] };
@@ -616,6 +737,7 @@ function initPlantCharts() {
     const suggestedMax = Math.round(plantCapacity * 1.1);
 
     const chart = buildChart(canvasId, {
+      fill: units.length <= 1,
       label: (first.label || plant.label) + ' (MW)',
       color: unitColor(plant, 0),
       unit: 'MW',
@@ -644,15 +766,17 @@ function initPlantCharts() {
         label: units[index].label + ' (MW)',
         data: [],
         borderColor: color,
-        borderWidth: 1.5,
+        borderWidth: 2,
+        borderJoinStyle: 'round',
         backgroundColor: 'transparent',
         fill: false,
         tension: 0.16,
         pointRadius: 0,
-        pointHoverRadius: 4,
+        pointHoverRadius: 5,
+        pointHitRadius: 16,
         pointHoverBackgroundColor: color,
         pointHoverBorderColor: PAL.surface,
-        pointHoverBorderWidth: 1.5,
+        pointHoverBorderWidth: 2,
         spanGaps: false,
         $unit: 'MW',
         $fmt: (v) => nfMW.format(v),

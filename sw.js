@@ -5,7 +5,7 @@
    Paths are relative so the app also works from a GitHub Pages subpath.
    ------------------------------------------------------------------ */
 
-const CACHE_NAME = 'reaktor-v6';
+const CACHE_NAME = 'reaktor-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',

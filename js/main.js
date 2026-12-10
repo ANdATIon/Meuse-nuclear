@@ -199,6 +199,8 @@ async function init() {
   Chart.defaults.font.family = '"Inter", system-ui, -apple-system, sans-serif';
   Chart.defaults.font.size = 11;
   Chart.defaults.color = PAL.muted;
+  Chart.defaults.elements.line.borderJoinStyle = 'round';
+  Chart.defaults.elements.line.borderCapStyle = 'round';
   Chart.register(thresholdPlugin);
   Chart.register(zeroLinePlugin);
 
@@ -225,6 +227,8 @@ async function init() {
     });
   });
   ui.refreshBtn.addEventListener('click', manualRefresh);
+
+  initSparkHover();
 
   // Tema düğmesi: seçimi kaydeder ve sayfayı yeniler (grafik renkleri açılışta okunur).
   const themeBtn = document.getElementById('themeBtn');

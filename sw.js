@@ -5,7 +5,7 @@
    Paths are relative so the app also works from a GitHub Pages subpath.
    ------------------------------------------------------------------ */
 
-const CACHE_NAME = 'reaktor-v5';
+const CACHE_NAME = 'reaktor-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -33,13 +33,12 @@ const CDN_ASSETS = [
 // Static ENTSO-E fallbacks. Best-effort pre-cache so the dashboard still has
 // data when the page is opened offline for the first time.
 const DATA_ASSETS = [
-  './data/plants.json',
-  './data/generation.json',
-  './data/outages.json',
-  './data/be-nuclear.json',
-  './data/be-generation-mix.json',
-  './data/fr-generation-mix.json',
-  './data/aggregated-generation.json'
+  './data/static/plants.json',
+  './data/live/generation.json',
+  './data/live/outages.json',
+  './data/live/be-nuclear.json',
+  './data/snapshots/be-generation-mix.json',
+  './data/snapshots/fr-generation-mix.json'
 ];
 
 self.addEventListener('install', (event) => {

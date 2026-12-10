@@ -20,6 +20,30 @@ sys.path.insert(0, str(ROOT_DIR))
 import server
 
 
+# data/ düzeni:
+#   static/     nadiren değişen tanımlar (santral, ünite, istasyon)
+#   live/       zaman serileri ve bildirimler
+#   snapshots/  anlık üretim karması
+# Dosya yolları js/api.js ve sw.js içinde de geçer; birlikte güncelleyin.
+STATIC_DIR = "static"
+LIVE_DIR = "live"
+SNAPSHOT_DIR = "snapshots"
+
+# Ön yüz bu alanları statik dosyalardan okumaz (santral listesi static/plants.json'dan gelir).
+DUPLICATED_KEYS = ("plants", "areas")
+
+
+def write_json(path: Path, payload, strip_duplicates: bool = False):
+    """Kompakt JSON yazar (girintisiz): dosya boyutu ve commit farkı küçülür."""
+    if strip_duplicates and isinstance(payload, dict):
+        payload = {k: v for k, v in payload.items() if k not in DUPLICATED_KEYS}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+
 def ensure_token():
     token = os.environ.get("ENTSOE_TOKEN", "").strip()
     if not token:
@@ -64,8 +88,8 @@ def main():
     # Rebuild final generation payload with all downloaded days
     gen_payload = server.build_generation_payload(gen_start, gen_end, force=False)
 
-    gen_file = data_dir / "generation.json"
-    gen_file.write_text(json.dumps(gen_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    gen_file = data_dir / LIVE_DIR / "generation.json"
+    write_json(gen_file, gen_payload, strip_duplicates=True)
     print(f"Wrote {gen_file}")
 
     # Outages window
@@ -77,8 +101,8 @@ def main():
     print(f"Fetching outages data from {out_start.date()} to {out_end.date()}...")
     out_payload = server.build_outages_payload(out_start, out_end)
 
-    out_file = data_dir / "outages.json"
-    out_file.write_text(json.dumps(out_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_file = data_dir / LIVE_DIR / "outages.json"
+    write_json(out_file, out_payload, strip_duplicates=True)
     print(f"Wrote {out_file}")
 
     # Plant & station config
@@ -86,8 +110,8 @@ def main():
     try:
         _, plants_payload = server.handle_plants({})
         plants_payload["now"] = None
-        plants_file = data_dir / "plants.json"
-        plants_file.write_text(json.dumps(plants_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        plants_file = data_dir / STATIC_DIR / "plants.json"
+        write_json(plants_file, plants_payload)
         print(f"Wrote {plants_file}")
     except Exception as err:
         print(f"Warning: Failed writing plants.json: {err}", file=sys.stderr)
@@ -96,8 +120,8 @@ def main():
     print("Fetching Belgium nuclear series (A75)...")
     try:
         be_series = server.fetch_be_nuclear_series()
-        be_file = data_dir / "be-nuclear.json"
-        be_file.write_text(json.dumps(be_series, ensure_ascii=False, indent=2), encoding="utf-8")
+        be_file = data_dir / LIVE_DIR / "be-nuclear.json"
+        write_json(be_file, be_series)
         print(f"Wrote {be_file}")
     except Exception as err:
         print(f"Warning: Failed fetching be-nuclear: {err}", file=sys.stderr)
@@ -109,11 +133,8 @@ def main():
         if mix_payload is None:
             print("Warning: No Belgium generation mix data returned.", file=sys.stderr)
         else:
-            mix_file = data_dir / "be-generation-mix.json"
-            mix_file.write_text(
-                json.dumps(mix_payload, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
+            mix_file = data_dir / SNAPSHOT_DIR / "be-generation-mix.json"
+            write_json(mix_file, mix_payload)
             print(f"Wrote {mix_file}")
     except Exception as err:
         print(f"Warning: Failed fetching be-generation-mix: {err}", file=sys.stderr)
@@ -123,11 +144,8 @@ def main():
     try:
         fr_mix = server.fetch_fr_generation_mix()
         if fr_mix:
-            fr_mix_file = data_dir / "fr-generation-mix.json"
-            fr_mix_file.write_text(
-                json.dumps(fr_mix, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
+            fr_mix_file = data_dir / SNAPSHOT_DIR / "fr-generation-mix.json"
+            write_json(fr_mix_file, fr_mix)
             print(f"Wrote {fr_mix_file}")
         else:
             print("Warning: No France generation mix data returned.", file=sys.stderr)

@@ -198,7 +198,7 @@ async function init() {
 
   Chart.defaults.font.family = '"Inter", system-ui, -apple-system, sans-serif';
   Chart.defaults.font.size = 11;
-  Chart.defaults.color = '#5b6577';
+  Chart.defaults.color = PAL.muted;
   Chart.register(thresholdPlugin);
   Chart.register(zeroLinePlugin);
 
@@ -225,6 +225,16 @@ async function init() {
     });
   });
   ui.refreshBtn.addEventListener('click', manualRefresh);
+
+  // Tema düğmesi: seçimi kaydeder ve sayfayı yeniler (grafik renkleri açılışta okunur).
+  const themeBtn = document.getElementById('themeBtn');
+  if (themeBtn) {
+    themeBtn.textContent = THEME === 'dark' ? 'Açık tema' : 'Koyu tema';
+    themeBtn.addEventListener('click', () => {
+      try { localStorage.setItem('theme', THEME === 'dark' ? 'light' : 'dark'); } catch (e) { /* kayıt yok */ }
+      location.reload();
+    });
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && nextRefreshAt && Date.now() > nextRefreshAt + 30000) {

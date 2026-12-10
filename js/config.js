@@ -3,6 +3,42 @@
    All constants, configuration, thresholds, colors, and shared state
    ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------
+   Tema paleti: <html data-theme="light|dark"> (index.html'deki satır içi
+   betik sayfa çizilmeden önce ayarlar). Grafik renkleri CSS'ten okunamadığı
+   için burada tutulur; tema değişince sayfa yenilenir.
+   ------------------------------------------------------------------ */
+const THEME = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+const PAL = (function () {
+  const sets = {
+    light: {
+      flow: '#1d63b8', flowRgb: '29, 99, 184', power: '#0f766e', powerRgb: '15, 118, 110',
+      warn: '#9a6700', bad: '#b42318', ink: '#14213d', muted: '#5b6577',
+      surface: '#ffffff', line: '#d6dbe3', grid: '#e6e9ee',
+      tipBg: 'rgba(255, 255, 255, 0.97)', tipBorder: 'rgba(20, 33, 61, 0.18)',
+      zero: 'rgba(91,101,119,.55)', zeroLabel: 'rgba(20,33,61,.65)'
+    },
+    dark: {
+      flow: '#58a6ff', flowRgb: '88, 166, 255', power: '#2bb8a5', powerRgb: '43, 184, 165',
+      warn: '#d9a441', bad: '#f2665c', ink: '#e6ecf2', muted: '#8b95a3',
+      surface: '#12171e', line: '#232a35', grid: '#1a212b',
+      tipBg: 'rgba(10, 14, 19, 0.94)', tipBorder: 'rgba(255, 255, 255, 0.08)',
+      zero: 'rgba(139,149,163,.55)', zeroLabel: 'rgba(230,236,242,.65)'
+    }
+  };
+  const p = sets[THEME];
+  p.flowA = (a) => 'rgba(' + p.flowRgb + ', ' + a + ')';
+  p.powerA = (a) => 'rgba(' + p.powerRgb + ', ' + a + ')';
+  // Üretim karması renkleri: açık temada koyulaştırılmış, koyu temada pastel.
+  const mixDark = {
+    '#7c5cd6': '#a78bfa', '#d99a00': '#fbbf24', '#0e8fd0': '#38bdf8', '#5f9e0b': '#84cc16',
+    '#0aa5c0': '#22d3ee', '#10a37a': '#34d399', '#e0590a': '#f97316', '#dc4a4a': '#f87171',
+    '#7b8aa0': '#94a3b8', '#6b645f': '#78716c'
+  };
+  p.mx = (hex) => (THEME === 'dark' && mixDark[hex]) || hex;
+  return p;
+})();
+
 const API_BASE = 'https://hubeau.eaufrance.fr/api/v2/hydrometrie/';
 
 // İlk değerler yedektir; /api/entsoe/plants yanıtı geldiğinde nehir
@@ -49,8 +85,8 @@ const DAY = 86400000;
 const CONFIG = {
   // Debi eşikleri (m³/s): grafik çizgileri ve durum kartı bu değerleri kullanır.
   thresholds: {
-    twoUnits: { value: 22, label: '22 m³/s – 1 ünite durur', color: '#9a6700', labelOffset: 'above' },
-    oneUnit:  { value: 20, label: '20 m³/s – 2 ünite durur', color: '#b42318', labelOffset: 'below' }
+    twoUnits: { value: 22, label: '22 m³/s – 1 ünite durur', color: PAL.warn, labelOffset: 'above' },
+    oneUnit:  { value: 20, label: '20 m³/s – 2 ünite durur', color: PAL.bad, labelOffset: 'below' }
   },
   rolling: {
     windowDays: 12,               // hareketli ortalama penceresi (gün)
@@ -91,9 +127,9 @@ const CONFIG = {
     envPattern: /environ|environmental|[ée]colog|ecological|çevresel|cevresel|milieu/i,
 
     // Bitki/ünite listesi backend'den (/api/entsoe/plants) gelir.
-    unitColors: ['#1d63b8', 'rgba(29, 99, 184, 0.6)', '#0f766e', 'rgba(15, 118, 110, 0.6)'],
-    plantColors: { chooz: '#1d63b8', tihange: 'rgba(15, 118, 110, 0.6)', doel: '#0f766e' },
-    neutralColor: '#5b6577',
+    unitColors: [PAL.flow, PAL.flowA(0.6), PAL.power, PAL.powerA(0.6)],
+    plantColors: { chooz: PAL.flow, tihange: PAL.powerA(0.6), doel: PAL.power },
+    neutralColor: PAL.muted,
 
     // ENTSO-E ReasonCode (A95/B18/B19/B20) çevirileri; bilinmeyen kod ham gösterilir.
     reasonLabels: {
@@ -109,9 +145,9 @@ const CONFIG = {
     }
   },
   colors: {
-    rolling: 'rgba(29, 99, 184, 0.5)', // 12 günlük ortalama çizgisi
-    genOverlay: 'rgba(29, 99, 184, 0.5)', // üretim grafiğindeki debi ortalaması
-    compare: ['#1d63b8', '#0f766e', 'rgba(29, 99, 184, 0.6)']
+    rolling: PAL.flowA(0.5), // 12 günlük ortalama çizgisi
+    genOverlay: PAL.flowA(0.5), // üretim grafiğindeki debi ortalaması
+    compare: [PAL.flow, PAL.power, PAL.flowA(0.6)]
   }
 };
 
@@ -120,15 +156,15 @@ const LIVE_WINDOW_DAYS = 30;   // observations_tr yalnızca ~30 gün tutar
 // Belçika A75 üretim karması: psrType eşlemesi backend'de yapılır; burada
 // yalnızca görünen ad, sıra ve renk tanımlıdır.
 const BE_MIX_CATEGORIES = [
-  { key: 'biomass', label: 'Biyokütle', color: '#5f9e0b' },
-  { key: 'wind', label: 'Rüzgar', color: '#0e8fd0' },
-  { key: 'solar', label: 'Güneş', color: '#d99a00' },
-  { key: 'nuclear', label: 'Nükleer', color: '#7c5cd6' },
-  { key: 'battery', label: 'Batarya', color: '#0aa5c0' },
-  { key: 'hydro', label: 'Hidrolik depolama', color: '#10a37a' },
-  { key: 'gas', label: 'Gaz', color: '#e0590a' },
-  { key: 'oil', label: 'Petrol', color: '#dc4a4a' },
-  { key: 'other', label: 'Diğer (Zelzate 2 / Knippegroen)', color: '#7b8aa0' }
+  { key: 'biomass', label: 'Biyokütle', color: PAL.mx('#5f9e0b') },
+  { key: 'wind', label: 'Rüzgar', color: PAL.mx('#0e8fd0') },
+  { key: 'solar', label: 'Güneş', color: PAL.mx('#d99a00') },
+  { key: 'nuclear', label: 'Nükleer', color: PAL.mx('#7c5cd6') },
+  { key: 'battery', label: 'Batarya', color: PAL.mx('#0aa5c0') },
+  { key: 'hydro', label: 'Hidrolik depolama', color: PAL.mx('#10a37a') },
+  { key: 'gas', label: 'Gaz', color: PAL.mx('#e0590a') },
+  { key: 'oil', label: 'Petrol', color: PAL.mx('#dc4a4a') },
+  { key: 'other', label: 'Diğer (Zelzate 2 / Knippegroen)', color: PAL.mx('#7b8aa0') }
 ];
 
 // Kurulu kapasiteler (MW). Kapasite yüzdesi = anlık MW / bu değer.
@@ -146,15 +182,15 @@ const BE_MIX_CAPACITY_MW = {
 
 // Fransa A75 üretim karması: görünen ad, sıra ve renk.
 const FR_MIX_CATEGORIES = [
-  { key: 'nuclear', label: 'Nükleer', color: '#7c5cd6' },
-  { key: 'hydro', label: 'Hidrolik', color: '#10a37a' },
-  { key: 'wind', label: 'Rüzgar', color: '#0e8fd0' },
-  { key: 'solar', label: 'Güneş', color: '#d99a00' },
-  { key: 'gas', label: 'Gaz', color: '#e0590a' },
-  { key: 'biomass', label: 'Biyokütle', color: '#5f9e0b' },
-  { key: 'coal', label: 'Kömür', color: '#6b645f' },
-  { key: 'oil', label: 'Petrol', color: '#dc4a4a' },
-  { key: 'other', label: 'Diğer', color: '#7b8aa0' }
+  { key: 'nuclear', label: 'Nükleer', color: PAL.mx('#7c5cd6') },
+  { key: 'hydro', label: 'Hidrolik', color: PAL.mx('#10a37a') },
+  { key: 'wind', label: 'Rüzgar', color: PAL.mx('#0e8fd0') },
+  { key: 'solar', label: 'Güneş', color: PAL.mx('#d99a00') },
+  { key: 'gas', label: 'Gaz', color: PAL.mx('#e0590a') },
+  { key: 'biomass', label: 'Biyokütle', color: PAL.mx('#5f9e0b') },
+  { key: 'coal', label: 'Kömür', color: PAL.mx('#6b645f') },
+  { key: 'oil', label: 'Petrol', color: PAL.mx('#dc4a4a') },
+  { key: 'other', label: 'Diğer', color: PAL.mx('#7b8aa0') }
 ];
 
 const FR_MIX_CAPACITY_MW = {
@@ -179,7 +215,7 @@ const REQ_TIMEOUT_MS = 30000;       // yanıtlar büyük (~3 MB)
 const REQ_RETRIES = 1;
 
 const LS_STATION = 'hubeau.hydrometrie.station';
-const COLORS = { h: '#1d63b8', q: '#0f766e', d: 'rgba(29, 99, 184, 0.6)' };
+const COLORS = { h: PAL.flow, q: PAL.power, d: PAL.flowA(0.6) };
 
 // H ve Q grafikleri için ortak zaman aralıkları
 const RANGES = {

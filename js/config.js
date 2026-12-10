@@ -49,8 +49,8 @@ const DAY = 86400000;
 const CONFIG = {
   // Debi eşikleri (m³/s): grafik çizgileri ve durum kartı bu değerleri kullanır.
   thresholds: {
-    twoUnits: { value: 22, label: '22 m³/s – 1 ünite durur', color: '#D29922', labelOffset: 'above' },
-    oneUnit:  { value: 20, label: '20 m³/s – 2 ünite durur', color: '#F85149', labelOffset: 'below' }
+    twoUnits: { value: 22, label: '22 m³/s – 1 ünite durur', color: '#9a6700', labelOffset: 'above' },
+    oneUnit:  { value: 20, label: '20 m³/s – 2 ünite durur', color: '#b42318', labelOffset: 'below' }
   },
   rolling: {
     windowDays: 12,               // hareketli ortalama penceresi (gün)
@@ -91,9 +91,9 @@ const CONFIG = {
     envPattern: /environ|environmental|[ée]colog|ecological|çevresel|cevresel|milieu/i,
 
     // Bitki/ünite listesi backend'den (/api/entsoe/plants) gelir.
-    unitColors: ['#58A6FF', 'rgba(88, 166, 255, 0.6)', '#3FB950', 'rgba(63, 185, 80, 0.6)'],
-    plantColors: { chooz: '#58A6FF', tihange: 'rgba(63, 185, 80, 0.6)', doel: '#3FB950' },
-    neutralColor: '#6E7681',
+    unitColors: ['#1d63b8', 'rgba(29, 99, 184, 0.6)', '#0f766e', 'rgba(15, 118, 110, 0.6)'],
+    plantColors: { chooz: '#1d63b8', tihange: 'rgba(15, 118, 110, 0.6)', doel: '#0f766e' },
+    neutralColor: '#5b6577',
 
     // ENTSO-E ReasonCode (A95/B18/B19/B20) çevirileri; bilinmeyen kod ham gösterilir.
     reasonLabels: {
@@ -109,9 +109,9 @@ const CONFIG = {
     }
   },
   colors: {
-    rolling: 'rgba(88, 166, 255, 0.5)', // 12 günlük ortalama çizgisi
-    genOverlay: 'rgba(88, 166, 255, 0.5)', // üretim grafiğindeki debi ortalaması
-    compare: ['#58A6FF', '#3FB950', 'rgba(88, 166, 255, 0.6)']
+    rolling: 'rgba(29, 99, 184, 0.5)', // 12 günlük ortalama çizgisi
+    genOverlay: 'rgba(29, 99, 184, 0.5)', // üretim grafiğindeki debi ortalaması
+    compare: ['#1d63b8', '#0f766e', 'rgba(29, 99, 184, 0.6)']
   }
 };
 
@@ -120,15 +120,15 @@ const LIVE_WINDOW_DAYS = 30;   // observations_tr yalnızca ~30 gün tutar
 // Belçika A75 üretim karması: psrType eşlemesi backend'de yapılır; burada
 // yalnızca görünen ad, sıra ve renk tanımlıdır.
 const BE_MIX_CATEGORIES = [
-  { key: 'biomass', label: 'Biyokütle', color: '#84cc16' },
-  { key: 'wind', label: 'Rüzgar', color: '#38bdf8' },
-  { key: 'solar', label: 'Güneş', color: '#fbbf24' },
-  { key: 'nuclear', label: 'Nükleer', color: '#a78bfa' },
-  { key: 'battery', label: 'Batarya', color: '#22d3ee' },
-  { key: 'hydro', label: 'Hidrolik depolama', color: '#34d399' },
-  { key: 'gas', label: 'Gaz', color: '#f97316' },
-  { key: 'oil', label: 'Petrol', color: '#f87171' },
-  { key: 'other', label: 'Diğer (Zelzate 2 / Knippegroen)', color: '#94a3b8' }
+  { key: 'biomass', label: 'Biyokütle', color: '#5f9e0b' },
+  { key: 'wind', label: 'Rüzgar', color: '#0e8fd0' },
+  { key: 'solar', label: 'Güneş', color: '#d99a00' },
+  { key: 'nuclear', label: 'Nükleer', color: '#7c5cd6' },
+  { key: 'battery', label: 'Batarya', color: '#0aa5c0' },
+  { key: 'hydro', label: 'Hidrolik depolama', color: '#10a37a' },
+  { key: 'gas', label: 'Gaz', color: '#e0590a' },
+  { key: 'oil', label: 'Petrol', color: '#dc4a4a' },
+  { key: 'other', label: 'Diğer (Zelzate 2 / Knippegroen)', color: '#7b8aa0' }
 ];
 
 // Kurulu kapasiteler (MW). Kapasite yüzdesi = anlık MW / bu değer.
@@ -146,15 +146,15 @@ const BE_MIX_CAPACITY_MW = {
 
 // Fransa A75 üretim karması: görünen ad, sıra ve renk.
 const FR_MIX_CATEGORIES = [
-  { key: 'nuclear', label: 'Nükleer', color: '#a78bfa' },
-  { key: 'hydro', label: 'Hidrolik', color: '#34d399' },
-  { key: 'wind', label: 'Rüzgar', color: '#38bdf8' },
-  { key: 'solar', label: 'Güneş', color: '#fbbf24' },
-  { key: 'gas', label: 'Gaz', color: '#f97316' },
-  { key: 'biomass', label: 'Biyokütle', color: '#84cc16' },
-  { key: 'coal', label: 'Kömür', color: '#78716c' },
-  { key: 'oil', label: 'Petrol', color: '#f87171' },
-  { key: 'other', label: 'Diğer', color: '#94a3b8' }
+  { key: 'nuclear', label: 'Nükleer', color: '#7c5cd6' },
+  { key: 'hydro', label: 'Hidrolik', color: '#10a37a' },
+  { key: 'wind', label: 'Rüzgar', color: '#0e8fd0' },
+  { key: 'solar', label: 'Güneş', color: '#d99a00' },
+  { key: 'gas', label: 'Gaz', color: '#e0590a' },
+  { key: 'biomass', label: 'Biyokütle', color: '#5f9e0b' },
+  { key: 'coal', label: 'Kömür', color: '#6b645f' },
+  { key: 'oil', label: 'Petrol', color: '#dc4a4a' },
+  { key: 'other', label: 'Diğer', color: '#7b8aa0' }
 ];
 
 const FR_MIX_CAPACITY_MW = {
@@ -179,7 +179,7 @@ const REQ_TIMEOUT_MS = 30000;       // yanıtlar büyük (~3 MB)
 const REQ_RETRIES = 1;
 
 const LS_STATION = 'hubeau.hydrometrie.station';
-const COLORS = { h: '#58A6FF', q: '#3FB950', d: 'rgba(88, 166, 255, 0.6)' };
+const COLORS = { h: '#1d63b8', q: '#0f766e', d: 'rgba(29, 99, 184, 0.6)' };
 
 // H ve Q grafikleri için ortak zaman aralıkları
 const RANGES = {

@@ -99,7 +99,7 @@ function renderBanner() {
 function plantSectionHtml(plant) {
   const key = esc(plant.key);
   const units = orderedUnits(plant);
-  const color = '#58A6FF';
+  const color = '#1d63b8';
   const overlay = '';
   const riverHost = plant.river
     ? '<div class="river-host" data-river-host="' + key + '"></div>'
@@ -155,7 +155,7 @@ function plantSectionHtml(plant) {
 }
 
 function beSectionHtml() {
-  const color = '#58A6FF';
+  const color = '#1d63b8';
   return '<section class="plant-section" id="plantSection_belgium" data-plant="belgium">' +
     '<div class="section-head">' +
       '<div><h2>Belçika</h2>' +
@@ -186,7 +186,7 @@ function beSectionHtml() {
 }
 
 function beMixSectionHtml() {
-  const color = '#58A6FF';
+  const color = '#1d63b8';
   return '<section class="plant-section" id="plantSection_beMix" data-plant="beMix">' +
     '<div class="section-head">' +
       '<div><h2>Belçika elektrik üretimi</h2>' +
@@ -227,7 +227,7 @@ function beMixSectionHtml() {
 }
 
 function frMixSectionHtml() {
-  const color = '#58A6FF';
+  const color = '#1d63b8';
   return '<section class="plant-section" id="plantSection_frMix" data-plant="frMix">' +
     '<div class="section-head">' +
       '<div><h2>Fransa elektrik üretimi</h2>' +
@@ -999,7 +999,7 @@ function renderReactors() {
     if (snap.scheduledMW != null) {
       availHtml = nfMW.format(snap.scheduledMW) + '<small>MW</small>';
       if (snap.nextStepText) {
-        availHtml += ' <span class="reactor-plan" style="font-size:10px;font-weight:normal;color:var(--muted,#6E7681);margin-left:4px">(' + esc(snap.nextStepText) + ')</span>';
+        availHtml += ' <span class="reactor-plan" style="font-size:10px;font-weight:normal;color:var(--muted,#5b6577);margin-left:4px">(' + esc(snap.nextStepText) + ')</span>';
       }
     } else if (snap.availableMW != null) {
       availHtml = nfMW.format(snap.availableMW) + '<small>MW</small>';
@@ -1047,7 +1047,7 @@ function renderReactors() {
 
     const partialNote = (isBelgianEstimated && snap.attribution && snap.attribution.partialNote) || '';
     const partialNoteHtml = partialNote
-      ? '<div class="reactor-partial-note" style="color:var(--warn,#D29922);font-size:11px;font-weight:600;margin-top:2px">' + esc(partialNote) + '</div>'
+      ? '<div class="reactor-partial-note" style="color:var(--warn,#9a6700);font-size:11px;font-weight:600;margin-top:2px">' + esc(partialNote) + '</div>'
       : '';
 
     const footerSource = isBelgianEstimated
@@ -1471,7 +1471,7 @@ function renderCompareCard() {
       pointRadius: 0,
       pointHoverRadius: 4,
       pointHoverBackgroundColor: color,
-      pointHoverBorderColor: '#12171E',
+      pointHoverBorderColor: '#ffffff',
       pointHoverBorderWidth: 2,
       tension: 0.2,
       fill: false,

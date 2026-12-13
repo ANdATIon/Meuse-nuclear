@@ -1,1 +1,1 @@
-{"ok":true,"zone":"BE","source":"ENTSO-E A75 / A16","updated":"2026-12-12T23:00:00Z","fetched_at":"2026-12-13T00:35:24Z","total_mw":8239.69,"categories":{"biomass":82.2,"wind":3643.3,"solar":0.0,"nuclear":2080.54,"battery":243.56,"hydro":9.86,"gas":1676.64,"oil":0.0,"other":503.59}}
+{"ok":true,"zone":"BE","source":"ENTSO-E A75 / A16","updated":"2026-12-13T12:00:00Z","fetched_at":"2026-12-13T13:53:15Z","total_mw":7045.2,"categories":{"biomass":76.55,"wind":3171.26,"solar":620.94,"nuclear":2081.86,"battery":78.18,"hydro":11.33,"gas":469.9,"oil":0.0,"other":535.18}}
